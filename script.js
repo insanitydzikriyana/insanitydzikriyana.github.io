@@ -135,8 +135,13 @@ document.addEventListener('DOMContentLoaded', function () {
   if (contactForm) {
     contactForm.addEventListener('submit', e => {
       e.preventDefault();
-      alert('Thank you for your message! I will get back to you soon.');
-      contactForm.reset();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subjectSelect = document.getElementById('subject');
+      const subject = subjectSelect.options[subjectSelect.selectedIndex].text;
+      const message = document.getElementById('message').value.trim();
+      const text = `Halo Insan, saya ${name}.\nEmail: ${email}\nSubjek: ${subject}\n\n${message}`;
+      window.open(`https://wa.me/6285126030353?text=${encodeURIComponent(text)}`, '_blank');
     });
   }
 
